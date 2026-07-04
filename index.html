@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مشروع عملي - الذكاء الاصطناعي خطوة خطوة</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Fira+Code:wght@400;600&display=swap');
+    :root {
+      --bg: #071016;
+      --panel: #101b24;
+      --panel-2: #132633;
+      --text: #eef7fb;
+      --muted: #9fb7c5;
+      --line: #244252;
+      --cyan: #22d3ee;
+      --green: #22c55e;
+      --yellow: #facc15;
+      --red: #fb7185;
+      --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top left, rgba(34,211,238,.16), transparent 34%), var(--bg);
+      color: var(--text);
+      font-family: Cairo, Arial, sans-serif;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 22px; }
+    header {
+      padding: 24px;
+      border: 1px solid var(--line);
+      background: rgba(16,27,36,.92);
+      border-radius: 8px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    h1, h2, h3 { margin-top: 0; }
+    h1 { color: var(--cyan); font-size: clamp(1.8rem, 4vw, 3rem); margin-bottom: 10px; }
+    h2 { color: var(--green); border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 20px;}
+    .subtitle { color: var(--muted); font-size: 1.15rem; line-height: 1.8; max-width: 800px; margin: 0 auto; }
+    
+    .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0; justify-content: center; }
+    .tab-btn, button {
+      border: 0;
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 11px 24px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: Cairo, Arial, sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      transition: 0.3s;
+    }
+    .tab-btn:hover, button:hover { filter: brightness(1.2); transform: translateY(-2px); }
+    .tab-btn.active, .primary { background: var(--cyan); color: #001018; }
+    .green { background: var(--green); color: #03140a; }
+    
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+    .card {
+      background: rgba(16,27,36,.94);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 24px;
+    }
+    .span-12 { grid-column: span 12; }
+    .span-6 { grid-column: span 6; }
+    .span-4 { grid-column: span 4; }
+    @media (max-width: 900px) {
+      .span-6, .span-4 { grid-column: span 12; }
+    }
+    
+    pre {
+      direction: ltr;
+      text-align: left;
+      background: #05090c;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 16px;
+      white-space: pre-wrap;
+      font-family: "Fira Code", monospace;
+      color: #b7f7c7;
+      font-size: 0.95rem;
+      overflow-x: auto;
+    }
+    .comment { color: #6b7280; font-style: italic; }
+    
+    .note { 
+      background: rgba(34,211,238,.1); 
+      border-right: 4px solid var(--cyan); 
+      padding: 12px 16px; 
+      border-radius: 4px; 
+      color: var(--text);
+      margin-top: 15px;
+    }
+    
+    .emoji-list { list-style: none; padding: 0; }
+    .emoji-list li { margin-bottom: 10px; font-size: 1.1rem; }
+    
+    .hidden { display: none; }
+    
+    .cta-container {
+      text-align: center;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, rgba(34,211,238,.1), rgba(167,139,250,.1));
+      border: 1px solid var(--purple);
+      border-radius: 12px;
+      margin-top: 20px;
+    }
+    .cta-button {
+      background: var(--cyan);
+      color: #001018;
+      font-size: 1.5rem;
+      padding: 15px 40px;
+      border-radius: 50px;
+      text-decoration: none;
+      display: inline-block;
+      font-weight: 900;
+      box-shadow: 0 4px 15px rgba(34,211,238,0.4);
+      margin-top: 20px;
+    }
+    .cta-button:hover {
+      background: var(--text);
+      box-shadow: 0 6px 20px rgba(238, 247, 251, 0.4);
+    }
+    
+    .summary-box {
+      background: #071016;
+      border: 1px solid var(--yellow);
+      padding: 20px;
+      border-radius: 8px;
+    }
+    .summary-box h3 { color: var(--yellow); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🧠 الذكاء الاصطناعي خطوة خطوة</h1>
+      <p class="subtitle">من كتابة القواعد البرمجية يدوياً إلى تعليم الكمبيوتر كيف يستنتجها بنفسه من البيانات، وصولاً لتدريب نماذج الرؤية الحاسوبية (Computer Vision) المتقدمة!</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('codes', this)">1️⃣ أمثلة بايثون العملية</button>
+      <button class="tab-btn" onclick="showTab('concepts', this)">2️⃣ كيف يتعلم الكمبيوتر؟ (المفاهيم)</button>
+      <button class="tab-btn green" onclick="showTab('teachable', this)">3️⃣ تطبيق Teachable Machine 🚀</button>
+    </div>
+
+    <section id="codes-tab" class="tab-content">
+      <div class="grid">
+        <div class="card span-12">
+          <h2>مثال 1: إحنا بنكتب القاعدة بنفسنا (برمجة تقليدية)</h2>
+<pre>
+<span class="comment"># هنا نحن من يخبر الكمبيوتر بالمعادلة</span>
+def توقع_الدرجة(ساعات):
+    return ساعات * 10 + 20
+
+print("لو مذاكر 5 ساعات:", توقع_الدرجة(5))
+print("لو مذاكر 8 ساعات:", توقع_الدرجة(8))
+</pre>
+          <div class="note"><b>السؤال للطلاب:</b> "إزاي عرفنا المعادلة دي؟" → الإجابة: من البيانات والملاحظة! طيب ماذا لو جعلنا الكمبيوتر هو من يلاحظ؟</div>
+        </div>
+
+        <div class="card span-6">
+          <h2>البديل بالذكاء الاصطناعي (تعلم الآلة)</h2>
+<pre>
+from sklearn.linear_model import LinearRegression
+
+<span class="comment"># المدخلات: ساعات المذاكرة</span>
+X = [[1], [2], [3], [4], [5]]
+
+<span class="comment"># المخرجات: الدرجات</span>
+y = [30, 40, 50, 60, 70]
+
+<span class="comment"># إنشاء النموذج وتعليمه من البيانات</span>
+model = LinearRegression()
+model.fit(X, y)
+
+<span class="comment"># توقع درجة طالب ذاكر 6 ساعات</span>
+print(model.predict([[6]]))
+</pre>
+          <p class="note">هيلاحظوا إن الكمبيوتر استنتج العلاقة بنفسه بدون ما نكتب له المعادلة، ودي الفكرة الأساسية في تعلم الآلة!</p>
+        </div>
+
+        <div class="card span-6">
+          <h2>مثال 2: توقع السعر باستخدام Pandas</h2>
+<pre>
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+
+<span class="comment"># جدول المساحة والسعر</span>
+data = pd.DataFrame({
+    "المساحة": [50, 80, 100, 120, 150, 200],
+    "السعر": [300, 450, 550, 650, 800, 1000]
+})
+
+X = data[["المساحة"]]
+y = data["السعر"]
+
+model = LinearRegression()
+model.fit(X, y)
+
+<span class="comment"># نتوقع سعر بيت مساحته 180 متر</span>
+print(model.predict([[180]]))
+</pre>
+        </div>
+
+        <div class="card span-12">
+          <h2>مثال 3: التصنيف (Classification) - ينجح أم يرسب؟</h2>
+<pre>
+from sklearn.tree import DecisionTreeClassifier
+
+<span class="comment"># بيانات التدريب [ساعات المذاكرة, ساعات النوم]</span>
+X = [[2, 5], [4, 6], [8, 5], [10, 7]]
+
+<span class="comment"># النتيجة: 0 = يرسب ، 1 = ينجح</span>
+y = [0, 0, 1, 1]
+
+model = DecisionTreeClassifier()
+model.fit(X, y)
+
+<span class="comment"># طالب جديد: ذاكر 6 ساعات ونام 6 ساعات</span>
+student = [[6, 6]]
+result = model.predict(student)
+
+if result[0] == 1:
+    print("الطالب: ينجح")
+else:
+    print("الطالب: يرسب")
+</pre>
+          <div class="note"><b>الفكرة المهمة:</b> في الأمثلة السابقة كان الكمبيوتر يتوقع رقماً (السعر/الدرجة)، أما هنا فهو يتوقع فئة (ينجح أو يرسب)، وهذا ما يسمى <b>Classification (التصنيف)</b>.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="concepts-tab" class="tab-content hidden">
+      <div class="grid">
+        <div class="card span-12">
+          <h2 style="color: var(--cyan); text-align: center; border: none;">كيف نعلم الكمبيوتر بدون رياضيات معقدة؟ 🤔</h2>
+          <p class="subtitle" style="text-align: center; margin-bottom: 30px;">فرصة رائعة لشرح الـ Training والـ Weights للطلاب بطريقة قصصية بسيطة</p>
+        </div>
+
+        <div class="card span-4">
+          <h3>1) قبل التدريب</h3>
+          <p>اسألهم: <i>"لو جبت طفل عمره سنتين ووريته صورة قطة، هيعرف إنها قطة؟"</i></p>
+          <p><b>الإجابة:</b> لا.</p>
+          <p>الكمبيوتر كده بالضبط. قبل التدريب ميعرفش أي حاجة.</p>
+        </div>
+
+        <div class="card span-4">
+          <h3>2) مرحلة التدريب (Training)</h3>
+          <p>إحنا بنوري الكمبيوتر أمثلة كتير:</p>
+          <ul class="emoji-list">
+            <li>🐱 صورة قطة → دي قطة.</li>
+            <li>🐱 صورة قطة ثانية → دي قطة.</li>
+            <li>🐶 صورة كلب → ده كلب.</li>
+          </ul>
+          <p>كل مثال يخليه يفهم الفرق أكثر.</p>
+        </div>
+
+        <div class="card span-4">
+          <h3>3) يعني إيه Weights (الأوزان)؟</h3>
+          <p><b>"الأوزان هي الأرقام اللي بيعدلها الكمبيوتر أثناء التعلم."</b></p>
+          <p>بطريقة أبسط: تخيل الكمبيوتر عنده آلاف المفاتيح الصغيرة، وكل مرة يشوف صورة بيظبط المفاتيح دي شوية لحد ما يعرف يفرق بين القطط والكلاب.</p>
+        </div>
+
+        <div class="card span-6">
+          <h3>4) ماذا يحدث أثناء التدريب؟</h3>
+          <p>كل صورة جديدة يراها الكمبيوتر:</p>
+          <ol>
+            <li>يقارن توقعه بالحقيقة.</li>
+            <li>لو أخطأ... يعدل الأوزان قليلًا (بيظبط المفاتيح).</li>
+            <li>ثم يجرب مرة أخرى.</li>
+          </ol>
+          <p class="note">ويكرر ذلك مئات أو آلاف المرات!</p>
+        </div>
+
+        <div class="card span-6">
+          <h3>5) بعد انتهاء التدريب</h3>
+          <p>اسأل: <i>"هل الكمبيوتر حفظ الصور؟"</i></p>
+          <p><b>الإجابة:</b> ❌ لا. بل تعلم <b>الصفات المشتركة</b> (مثل: شكل الأذن، العين، الفراء، شكل الوجه).</p>
+          <p><b>مثال من الحياة:</b> لما تشوف 100 قطة في حياتك، مش هتحفظهم واحدة واحدة، لكن مخك بيتعلم شكل القطة عمومًا.</p>
+        </div>
+
+        <div class="card span-12">
+          <h3>6) لماذا يحتاج صورًا كثيرة؟</h3>
+          <p>اسألهم: <i>"لو علمت الكمبيوتر على صورة قطة واحدة فقط، هل هيعرف كل القطط؟"</i></p>
+          <p><b>الإجابة: ❌ غالبًا لا.</b> لأن هناك قطط بيضاء، سوداء، كبيرة، صغيرة، ومصورة بزوايا مختلفة. كلما زادت وتنوعت الأمثلة، تحسن النموذج.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="teachable-tab" class="tab-content hidden">
+      <div class="grid">
+        <div class="card span-12 summary-box">
+          <h2 style="text-align: center; border-bottom: none; color: var(--yellow);">الخلاصة التي نختم بها السيشن 🎯</h2>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; text-align: center; margin-top: 20px;">
+            <div>
+              <div style="font-size: 2.5rem; margin-bottom: 10px;">📊</div>
+              <b>البيانات (Data)</b><br>هي الصور/المعلومات التي نعلم بها الكمبيوتر.
+            </div>
+            <div>
+              <div style="font-size: 2.5rem; margin-bottom: 10px;">🏃‍♂️</div>
+              <b>التدريب (Training)</b><br>هو عملية التعلم من هذه الصور.
+            </div>
+            <div>
+              <div style="font-size: 2.5rem; margin-bottom: 10px;">⚖️</div>
+              <b>الأوزان (Weights)</b><br>هي القيم الداخلية التي يعدلها لتقليل الأخطاء.
+            </div>
+            <div>
+              <div style="font-size: 2.5rem; margin-bottom: 10px;">🤖</div>
+              <b>النموذج (Model)</b><br>الكمبيوتر بعد أن أصبح قادرًا على التمييز.
+            </div>
+          </div>
+        </div>
+
+        <div class="card span-12 cta-container">
+          <h2 style="border: none; color: var(--text);">حان وقت التطبيق العملي بدون أكواد!</h2>
+          <p style="font-size: 1.2rem; color: var(--muted); max-width: 800px; margin: 0 auto;">
+            بعد أن فهمنا المفاهيم النظرية (التدريب، الأوزان، البيانات)، سنقوم الآن بتدريب الذكاء الاصطناعي الخاص بنا عملياً ليتعرف على الصور (Computer Vision) باستخدام كاميرا اللابتوب مباشرة.
+          </p>
+          
+          <a href="https://teachablemachine.withgoogle.com/train" target="_blank" class="cta-button">
+            🌐 افتح موقع Teachable Machine الآن
+          </a>
+          
+          <p style="margin-top: 15px; font-family: 'Fira Code', monospace; color: var(--cyan);">
+            https://teachablemachine.withgoogle.com/train
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // وظيفة تبديل الأقسام (Tabs)
+    function showTab(id, btn) {
+      document.querySelectorAll(".tab-content").forEach(tab => tab.classList.add("hidden"));
+      document.querySelectorAll(".tab-btn").forEach(button => button.classList.remove("active", "primary"));
+      
+      document.getElementById(id + "-tab").classList.remove("hidden");
+      
+      // التلاعب بالألوان لإبراز الزر النشط
+      if(id === 'teachable') {
+        btn.classList.add("primary");
+      } else {
+        btn.classList.add("active");
+      }
+    }
+  </script>
+</body>
+</html>
